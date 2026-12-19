@@ -472,17 +472,15 @@ body.hit-shake #app{animation:hitShake .55s ease}
 @keyframes pingFlash{0%{opacity:0}15%{opacity:1}45%{opacity:.25}70%{opacity:.9}100%{opacity:0}}
 #countOverlay .count-big{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(6rem,26vw,13rem);
   color:var(--gold2);text-shadow:0 0 70px rgba(240,184,74,.55);animation:dramaIn .45s cubic-bezier(.2,.9,.3,1.35) both;line-height:1}
-#raceBar{position:fixed;left:50%;transform:translateX(-50%);top:64px;z-index:65;width:min(96vw,860px);
-  background:linear-gradient(180deg,rgba(42,26,11,.96),rgba(28,17,7,.96));border:1.5px solid var(--line);border-radius:18px;
-  padding:10px 16px 12px;box-shadow:var(--shadow);max-height:38vh;overflow:auto}
+#raceBar{padding:12px 18px 13px;border-top:1px solid var(--line);background:rgba(28,17,7,.4)}
 #raceBar[hidden]{display:none}
-#raceBar .race-title{font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.72rem;color:var(--gold2);margin-bottom:7px}
-.race-lane{display:flex;align-items:center;gap:10px;margin:5px 0}
-.race-lane .r-name{flex:0 0 118px;font-weight:800;font-size:.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#raceBar .race-title{font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.7rem;color:var(--gold2);margin-bottom:7px}
+.race-lane{display:flex;align-items:center;gap:8px;margin:4px 0}
+.race-lane .r-name{flex:0 0 84px;font-weight:800;font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .race-lane.me .r-name{color:var(--gold2)}
-.race-track{flex:1;height:13px;border-radius:99px;background:#33200d;position:relative;overflow:visible}
+.race-track{flex:1;height:10px;border-radius:99px;background:#33200d;position:relative;overflow:visible}
 .race-fill{height:100%;width:100%;border-radius:99px;background:linear-gradient(90deg,var(--ember),var(--gold));transform-origin:left center;transform:scaleX(0);transition:transform .7s cubic-bezier(.2,.9,.25,1);will-change:transform}
-.race-lane .r-q{flex:0 0 52px;font-weight:800;font-size:.84rem;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.race-lane .r-q{flex:0 0 48px;font-weight:800;font-size:.8rem;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
 #chatToggle{position:fixed;right:16px;z-index:72;bottom:calc(118px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   border-radius:999px;padding:13px 20px;font-weight:800;border:1.5px solid var(--gold);color:var(--cream);
   background:linear-gradient(180deg,rgba(61,39,18,.98),rgba(36,20,7,.98));box-shadow:var(--shadow)}
@@ -517,6 +515,18 @@ body.hit-shake #app{animation:hitShake .55s ease}
 #taskCard h3{margin:2px 0 6px;font-size:1.35rem}
 #taskCard .task-kicker{letter-spacing:.24em;text-transform:uppercase;font-size:.72rem;color:#cdbcf2;font-weight:800}
 #taskCard .task-timer{font-family:"Bricolage Grotesque",sans-serif;font-size:2rem;font-weight:800;color:#e9e2f7;font-variant-numeric:tabular-nums}
+#taskCardClose{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:1.5px solid #9a7bd8;
+  background:#171126;color:#e9e2f7;font-weight:800;font-size:1rem;line-height:1;display:grid;place-items:center;cursor:pointer;
+  transition:transform .18s ease,opacity .18s ease}
+#taskCardClose:active{transform:scale(.92)}
+#taskCard{transition:opacity .25s ease,transform .25s ease}
+#taskCard.leaving{opacity:0;transform:translateY(14px)}
+#taskPill{position:fixed;left:16px;z-index:74;bottom:calc(118px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  border-radius:999px;padding:12px 18px;font-weight:800;border:1.5px solid #9a7bd8;color:#e9e2f7;cursor:pointer;
+  background:linear-gradient(180deg,#241740,#150e28);box-shadow:var(--shadow);font-variant-numeric:tabular-nums;
+  transition:transform .18s ease,opacity .18s ease}
+#taskPill:active{transform:scale(.96)}
+#taskPill[hidden]{display:none}
 #podiumOverlay{position:fixed;inset:0;z-index:89;display:grid;place-items:center;padding:20px;background:rgba(10,6,2,.72)}
 #podiumOverlay[hidden]{display:none}
 .podium-card{background:linear-gradient(180deg,var(--card2),var(--card));border:2px solid var(--gold);border-radius:30px;
@@ -527,7 +537,7 @@ body.hit-shake #app{animation:hitShake .55s ease}
 .podium-row.first .p-name{color:var(--gold2);font-size:clamp(1.8rem,6.4vw,2.7rem)}
 .agent-team{border:1.5px solid #3d2c5c;border-radius:18px;padding:15px 16px;background:#120d1e;margin-top:12px}
 .agent-task{border:1.5px solid #9a7bd8;border-radius:16px;padding:13px 15px;background:#171126;margin-top:11px}
-@media(max-width:640px){.race-lane .r-name{flex-basis:82px}#raceBar{top:104px}}
+@media(max-width:640px){.race-lane .r-name{flex-basis:72px}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01s !important;animation-iteration-count:1 !important;transition-duration:.01s !important}
   #rays,.glow-orb{display:none}
@@ -927,23 +937,25 @@ body.hit-shake #app{animation:hitShake .55s ease}
         <b id="lbTimerClock">60:00</b>
       </div>
       <div class="lb-list" id="lbList"></div>
+      <div id="raceBar" hidden><div class="race-title">🏁 Live race — question progress</div><div id="raceLanes"></div></div>
       <div class="lb-foot">Ranked by points. Status and each team's own hunt clock show where they are — a frozen clock is paused for that team only.</div>
     </aside>
   </div>
 
-<div id="raceBar" hidden><div class="race-title">🏁 Live race — question progress</div><div id="raceLanes"></div></div>
 <div id="notifStack" aria-live="polite"></div>
 <div id="hitFlash" aria-hidden="true"></div>
 <div id="pingFlash" aria-hidden="true"></div>
 <div id="privBanner" hidden><span id="privBannerText" style="flex:1">Private call</span><button class="btn small danger" id="privEndBtn" type="button">End private call</button></div>
 <div id="taskCard" hidden>
+  <button id="taskCardClose" type="button" aria-label="Close secret task">✕</button>
   <div class="task-kicker">🕶 Secret task</div>
   <h3 id="taskCardTitle">A Secret Agent has a task for you</h3>
   <p id="taskCardText" style="margin:4px 0"></p>
   <p id="taskCardReward" style="color:#cdbcf2;font-weight:800;margin:6px 0"></p>
   <div class="task-timer" id="taskCardTimer">--:--</div>
-  <p style="color:var(--muted);margin:4px 0 0;font-size:.92rem">Complete it before the timer ends. The agent is watching…</p>
+  <p id="taskCardFoot" style="color:var(--muted);margin:4px 0 0;font-size:.92rem">Complete it before the timer ends. The agent is watching…</p>
 </div>
+<button id="taskPill" type="button" hidden>🕶 Secret task · <span id="taskPillTimer">--:--</span></button>
 <button id="chatToggle" type="button" hidden>💬 Chat<span id="chatBadge" hidden>0</span></button>
 <div id="chatDrawer" hidden>
   <div class="chat-head">💬 Hunt chat<span class="spacer"></span><button class="btn small ghost" id="chatCloseBtn" type="button">Close</button></div>
@@ -3248,12 +3260,13 @@ function upRenderRace(){
   var teams=sortedTeams().slice().sort(function(a,b){
     return ((b.pov&&b.pov.done)||0)-((a.pov&&a.pov.done)||0);
   });
+  var totalQ=(typeof QUESTIONS!=='undefined'&&QUESTIONS.length)||12;
   $('raceLanes').innerHTML=teams.map(function(t){
     var done=(t.pov&&t.pov.done)||0;
     var isMe=S.role==='player'&&teamKey(t.name)===teamKey(S.myTeam);
     return '<div class="race-lane'+(isMe?' me':'')+'"><span class="r-name">'+esc(t.name)+(isMe?' (you)':'')+'</span>'+
-      '<div class="race-track"><div class="race-fill" style="transform:scaleX('+Math.max(0.02,Math.min(1,done/12))+')"></div></div>'+
-      '<span class="r-q">'+done+' / 12</span></div>';
+      '<div class="race-track"><div class="race-fill" style="transform:scaleX('+Math.max(0.02,Math.min(1,done/totalQ))+')"></div></div>'+
+      '<span class="r-q">'+done+' / '+totalQ+'</span></div>';
   }).join('')||'<div style="color:var(--muted);font-weight:700">Waiting for teams…</div>';
 }
 upRenderers.push(upRenderRace);
@@ -3567,10 +3580,11 @@ function taskClockFrame(ts){
   if(UP.myTask){
     var left=(UP.myTask.endsAt-now)/1000;
     $('taskCardTimer').textContent=left>0?fmtClock(left):'TIME UP';
+    $('taskPillTimer').textContent=left>0?fmtClock(left):'TIME UP';
     if(left<=0&&!UP.myTask.expiredSent){
       UP.myTask.expiredSent=true;
       send({type:'task-expired',taskId:UP.myTask.id,team:S.myTeam});
-      $('taskCardTitle').textContent='⏰ Time up on your secret task';
+      upTaskEnded('timeup');
     }
   }
   Object.keys(UP.tasks).forEach(function(id){
@@ -3588,8 +3602,46 @@ function taskClockFrame(ts){
   });
 }
 requestAnimationFrame(taskClockFrame);
+var taskAutoDismiss=null;
+function upClearTaskAutoDismiss(){if(taskAutoDismiss){clearTimeout(taskAutoDismiss);taskAutoDismiss=null}}
+function upDismissTaskCard(){
+  upClearTaskAutoDismiss();
+  var card=$('taskCard');
+  card.classList.add('leaving');
+  setTimeout(function(){card.hidden=true;card.classList.remove('leaving')},260);
+  $('taskPill').hidden=true;
+  UP.myTask=null;
+}
+function upMinimizeTaskCard(){
+  $('taskCard').hidden=true;
+  $('taskPill').hidden=false;
+}
+function upTaskEnded(kind){
+  /* task finished on this team's screen: show result, ✕ removes it, auto-dismiss ~6s */
+  if(!UP.myTask)return;
+  UP.myTask.ended=kind;
+  if(kind==='timeup')$('taskCardTitle').textContent='⏰ Time up on your secret task';
+  if(kind==='complete'){$('taskCardTitle').textContent='✅ Secret task complete!';$('taskCardTimer').textContent='DONE'}
+  if(kind==='failed'){$('taskCardTitle').textContent='❌ Secret task failed';$('taskCardTimer').textContent='FAILED'}
+  $('taskCardFoot').textContent='Tap ✕ to remove this card.';
+  $('taskPill').hidden=true;
+  $('taskCard').hidden=false;
+  upClearTaskAutoDismiss();
+  taskAutoDismiss=setTimeout(upDismissTaskCard,6000);
+}
+$('taskCardClose').addEventListener('click',function(){
+  if(UP.myTask&&!UP.myTask.ended)upMinimizeTaskCard();
+  else upDismissTaskCard();
+});
+$('taskPill').addEventListener('click',function(){
+  $('taskPill').hidden=true;
+  $('taskCard').hidden=false;
+});
 function upShowTaskCard(task){
-  UP.myTask={id:task.id,text:task.text,endsAt:task.endsAt,expiredSent:false};
+  upClearTaskAutoDismiss();
+  UP.myTask={id:task.id,text:task.text,endsAt:task.endsAt,expiredSent:false,ended:null};
+  $('taskCardFoot').textContent='Complete it before the timer ends. The agent is watching…';
+  $('taskPill').hidden=true;
   $('taskCardTitle').textContent='🕶 A Secret Agent has a task for you';
   $('taskCardText').textContent=task.text;
   if(task.reveal){
@@ -3604,8 +3656,10 @@ function upShowTaskCard(task){
   if(navigator.vibrate)navigator.vibrate([90,50,90]);
 }
 function upHideTaskCard(){
+  upClearTaskAutoDismiss();
   UP.myTask=null;
   $('taskCard').hidden=true;
+  $('taskPill').hidden=true;
 }
 /* ---------- receive routing for upgrade messages ---------- */
 function upReceive(msg){
@@ -3712,7 +3766,7 @@ function upReceive(msg){
     return true;
   }
   if(type==='reward-blast'){
-    if(S.role==='player'&&teamKey(msg.team)===teamKey(S.myTeam))upHideTaskCard();
+    if(S.role==='player'&&teamKey(msg.team)===teamKey(S.myTeam))upTaskEnded('complete');
     upShowRewardBlast(msg.team,msg.rewardText,msg.mystery);
     return true;
   }
@@ -3723,7 +3777,7 @@ function upReceive(msg){
       hostNotify('🕶 Secret task failed',msg.team,'agent');
     }
     if(S.role==='player'&&teamKey(msg.team)===teamKey(S.myTeam)){
-      upHideTaskCard();
+      upTaskEnded('failed');
       toast('The Secret Agent marked your task as failed.');
     }
     return true;
